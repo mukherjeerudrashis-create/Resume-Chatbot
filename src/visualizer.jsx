@@ -17,8 +17,8 @@ function Folder({ open, opening }) {
       <span className="folder-back"/>
       <span className="insert notes" aria-hidden="true">
         <em>Profile</em>
-        Alex<br/>Morgan
-        <small>Data Science &amp; AI<br/>Northfield College<br/>CGPA 8.70 / 10</small>
+        Rudrashis<br/>Mukherjee
+        <small>Data Science &amp; AI<br/>IIIT Naya Raipur<br/>CGPA 9.38 / 10</small>
       </span>
       <span className="insert print" aria-hidden="true">
         <em>Résumé</em>
@@ -28,13 +28,13 @@ function Folder({ open, opening }) {
       <span className="folder-face">
         <span className="flap">
           <span className="edition"><span>( Portfolio )</span><span>( 2026 )</span><span>( Résumé )</span></span>
-          <span className="name">Alex<br/><em>Morgan</em></span>
+          <span className="name">Rudrashis<br/><em>Mukherjee</em></span>
           <span className="cutout">Data Science &amp; AI</span>
-          <span className="cutout college">Northfield College</span>
+          <span className="cutout college">IIIT Naya Raipur</span>
         </span>
         <span className="fastener"><i/><i/><i/><i/></span>
         <span className="open-label">Open résumé <ArrowUpRight size={17}/></span>
-        <span className="monogram">AM</span>
+        <span className="monogram">RM</span>
       </span>
     </button>
   );

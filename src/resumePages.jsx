@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowUpRight, Expand, Mail } from 'lucide-react';
+import { ArrowUpRight, Expand, Mail, Phone, Link2 } from 'lucide-react';
 
 export const contents = [
   ['Profile', 1],
@@ -87,7 +87,7 @@ export function PageContent({ index, go, zoom }) {
   }
   switch (index) {
     case 0: return <>
-      <div className="folio">Alex Morgan</div>
+      <div className="folio">Rudrashis Mukherjee</div>
       <h2>Contents</h2>
       <ol className="contents">
         {contents.map(([title, page]) => <li key={page}>
@@ -98,21 +98,23 @@ export function PageContent({ index, go, zoom }) {
     </>;
     case 1: return <>
       <div className="folio">Profile</div>
-      <h2>Alex<br/><em>Morgan</em></h2>
-      <p>I’m a <mark>Data Science &amp; AI student</mark> at <mark>Northfield College</mark>. I work with <mark>Python</mark> to clean data, build <mark>machine learning models</mark> and visualize complex datasets.</p>
+      <h2>Rudrashis<br/><em>Mukherjee</em></h2>
+      <p>I’m a <mark>Data Science &amp; AI student</mark> at <mark>IIIT Naya Raipur</mark>. I work with <mark>Python</mark> to clean data, build <mark>machine learning models</mark> and visualize complex datasets.</p>
       <p>I’m interested in <mark>algorithm optimization</mark> and collaborating on <mark>machine learning projects</mark>.</p>
       <address>
-        <a href="mailto:alex@example.com"><Mail/>alex@example.com</a>
+        <a href="mailto:mukherjeerudrashis99@gmail.com"><Mail/>mukherjeerudrashis99@gmail.com</a>
+        <a href="tel:+919832536106"><Phone/>+91 98325 36106</a>
+        <a href="https://www.linkedin.com/in/rudrashis-mukherjee-479a04381/" target="_blank" rel="noopener noreferrer"><Link2/>LinkedIn <ArrowUpRight/></a>
       </address>
     </>;
     case 2: return <>
       <div className="folio">Background</div>
       <h2>Education</h2>
       <div className="study-card">
-        <h3><mark>Northfield College</mark></h3>
+        <h3><mark>IIIT Naya Raipur</mark></h3>
         <p><mark>B.Tech in Data Science &amp; AI</mark></p>
-        <p><mark>Second year</mark> · Demo campus</p>
-        <p className="grade"><mark>8.70</mark> <small>/ 10</small></p>
+        <p><mark>Second year</mark> · Raipur, India</p>
+        <p className="grade"><mark>9.38</mark> <small>/ 10</small></p>
         <span className="folio">Cumulative GPA</span>
       </div>
     </>;
@@ -128,15 +130,16 @@ export function PageContent({ index, go, zoom }) {
     case 8: return <>
       <div className="folio">Awards</div>
       <h2>Hackathons</h2>
-      <Entry title="Open Data Challenge">My team built a <mark>sales dashboard</mark> to compare seasonal patterns across regions.</Entry>
-      <Entry title="Campus Build Day">I worked on <mark>feature engineering</mark> for a laptop price estimator.</Entry>
+      <Entry title="Hack-A-Sol 5.0">My four-person team took <mark>first place</mark> in the cybersecurity track at IIIT Naya Raipur. We automated <mark>DPDP compliance audits</mark> for software repositories.</Entry>
+      <Entry title="E-Summit ’26">I <mark>led a 36-hour development sprint</mark> at IIIT Naya Raipur. We placed first among <mark>100+ teams</mark>.</Entry>
+      <Entry title="Adobe University Hackathon 2026">We <mark>cleared the first round</mark> of coding and multiple-choice questions. Our team was among 26,760 shortlisted from over 300,000 applicants.</Entry>
     </>;
     case 9: return <>
       <div className="folio">Certification &amp; practice</div>
       <h2>Beyond the classroom</h2>
-      <Entry title="Applied Data Science with Python">I earned my <mark>course certificate</mark> in <mark>September 2025</mark> by completing a practical, project-based assessment.</Entry>
-      <Entry title="Competitive programming">I’ve solved <mark>100 problems</mark> in <mark>data structures and algorithms</mark> across Codeforces, LeetCode, AtCoder and other platforms.</Entry>
-      <a className="contact" href="mailto:alex@example.com">Get in touch <ArrowUpRight size={18}/></a>
+      <Entry title="Applied Data Science with Python">I earned my <mark>Simplilearn certification</mark> in <mark>September 2025</mark> by completing a practical, project-based assessment.</Entry>
+      <Entry title="Competitive programming">I’ve solved <mark>500 problems</mark> in <mark>data structures and algorithms</mark> across Codeforces, LeetCode, AtCoder and other platforms.</Entry>
+      <a className="contact" href="mailto:mukherjeerudrashis99@gmail.com">Get in touch <ArrowUpRight size={18}/></a>
       <i className="tape" aria-hidden="true"/>
     </>;
   }

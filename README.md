@@ -8,11 +8,11 @@ Ask questions about a PDF résumé or browse an illustrated portfolio. The chat 
 
 ## Screenshots
 
-The landing page features the author's portrait. The chat and interactive book use a fictional sample résumé. Select any screenshot to open the full-resolution PNG (3840 × 2400).
+These screenshots show Rudrashis Mukherjee's portfolio and a live chat about his résumé. Select any screenshot to open the full-resolution PNG (3840 × 2400).
 
-| Chat with the sample résumé | Explore a project |
+| Chat with my CV | Explore a project |
 | --- | --- |
-| [![Chat response about the sample candidate's projects](docs/chat.png)](docs/chat.png?raw=true) | [![Interactive portfolio with project images and annotations](docs/visualizer.png)](docs/visualizer.png?raw=true) |
+| [![Chat response about Rudrashis's projects](docs/chat.png)](docs/chat.png?raw=true) | [![Interactive portfolio with project images and annotations](docs/visualizer.png)](docs/visualizer.png?raw=true) |
 
 ## Quick start
 
@@ -26,7 +26,7 @@ npm ci
 npm run build
 ```
 
-For a fresh clone, copy the sample files using the commands for your shell. Skip a copy if the destination already exists.
+The included PDF is fictional so you can test the chat with sample data. The interactive book shows my portfolio independently of the PDF. For a fresh clone, copy the files using the commands for your shell. Skip a copy if the destination already exists.
 
 **PowerShell**
 
@@ -68,7 +68,7 @@ Both endpoints accept `{"question":"What are your top skills?"}`. Try them in th
 
 - Each question sends the extracted résumé text to Groq for parsing, followed by the parsed profile and your question for answering. Use only information you intend to share. Groq usage limits and charges may apply.
 - Replace the local `backend/Resume.pdf` with a text-based PDF. Leave `examples/sample.pdf` fictional. Scanned images require OCR first.
-- Edit `src/resumePages.jsx`, `src/visualizer.jsx` and `frontend/visualizer.html` to customize the book. The sample uses example profile details and links to the original project repositories. Everything under `frontend/` is served to browsers.
+- Edit `src/resumePages.jsx`, `src/visualizer.jsx` and `frontend/visualizer.html` to customize the book. Replace the portrait in `frontend/landing.html` before using it for your own portfolio. Everything under `frontend/` is served to browsers.
 - Run `npm run build` after editing React source. Generated bundles, local credentials and the runtime PDF are ignored by Git.
 - This is a local demo. The API has no authentication or rate limiting. Add access controls and review the information exposed by the UI and model before hosting it.
 
