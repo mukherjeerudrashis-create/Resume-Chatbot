@@ -4,15 +4,15 @@ Ask questions about a PDF résumé or browse an illustrated portfolio. The chat 
 
 [Quick start](#quick-start) · [How it works](#how-it-works)
 
-![Landing page with links to the chatbot and interactive résumé](docs/landing.png)
+[![Landing page with links to the chatbot and interactive résumé](docs/landing.png)](docs/landing.png?raw=true)
 
 ## Screenshots
 
-The screenshots show a local run with a fictional candidate, Alex Morgan.
+The landing page features the author's portrait. The chat and interactive book use a fictional sample résumé. Select any screenshot to open the full-resolution PNG (3840 × 2400).
 
 | Chat with the sample résumé | Explore a project |
 | --- | --- |
-| ![Chat response about the sample candidate's projects](docs/chat.png) | ![Interactive portfolio with project images and annotations](docs/visualizer.png) |
+| [![Chat response about the sample candidate's projects](docs/chat.png)](docs/chat.png?raw=true) | [![Interactive portfolio with project images and annotations](docs/visualizer.png)](docs/visualizer.png?raw=true) |
 
 ## Quick start
 
