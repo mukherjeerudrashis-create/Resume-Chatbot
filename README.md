@@ -2,13 +2,13 @@
 
 Ask questions about a PDF résumé or browse an illustrated portfolio. The chat reads a local PDF for every question. The interactive book uses a separate set of editable pages.
 
-[**Watch the recorded walkthrough (MP4)**](docs/walkthrough.mp4) · [Quick start](#quick-start) · [How it works](#how-it-works)
+[Quick start](#quick-start) · [How it works](#how-it-works)
 
-[![Landing page with links to the chatbot and interactive résumé](docs/landing.png)](docs/walkthrough.mp4)
+![Landing page with links to the chatbot and interactive résumé](docs/landing.png)
 
-## Demo
+## Screenshots
 
-The recording shows a local run with a fictional candidate, Alex Morgan. It includes the landing page, a streamed answer and the interactive résumé. If GitHub shows a file preview instead of a player, select **Download raw file** to watch the MP4.
+The screenshots show a local run with a fictional candidate, Alex Morgan.
 
 | Chat with the sample résumé | Explore a project |
 | --- | --- |
