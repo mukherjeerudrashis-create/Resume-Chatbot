@@ -1,26 +1,30 @@
 import React from 'react';
 import { ArrowUpRight, Expand, Mail, Phone, Link2 } from 'lucide-react';
 
-export const contents = [
-  ['Profile', 1],
-  ['Education', 2],
-  ['Skills', 3],
-  ['Laptop Price Predictor', 4],
-  ['Sales Insights Engine', 6],
-  ['Hackathons', 8],
-  ['Certification & practice', 9],
-];
-
 export const photos = [
   { src: 'projects/snapshot-2.png', caption: 'Laptop Price Predictor · Streamlit app' },
   { src: 'projects/snapshot-3.png', caption: 'Lenovo IdeaPad Slim 3 · Retail listing' },
   { src: 'projects/snapshot-1.png', caption: 'Australian apparel sales · Q4 2020' },
+  { src: 'projects/chat.png?v=light', caption: 'Resume-Chatbot · Personal résumé Q&A' },
+  { src: 'projects/landing.png', caption: 'Resume-Chatbot · Landing page' },
 ];
 
 const projects = [
   {
+    name: 'Resume-Chatbot', repo: 'Resume-Chatbot',
+    dates: 'Nov 2026 – Dec 2026', images: [4, 3],
+    memo: <>Personal résumé<br/><mark>Q&amp;A</mark></>,
+    description: <>
+      <p>I built the <mark>FastAPI backend</mark> for a personal chatbot that answers recruiters’ questions about my résumé.</p>
+      <p>I prompted <mark>GPT-OSS-120B</mark> to extract my skills, education, projects and certifications into JSON. I used <mark>Pydantic</mark> to generate the JSON Schema and validate the response.</p>
+      <p>My <mark>system prompts</mark> tell the chatbot to rely on my résumé and acknowledge missing information.</p>
+    </>,
+    tools: 'Python, FastAPI, Pydantic, Groq API, GPT-OSS-120B',
+  },
+  {
     name: 'Laptop Price Predictor', repo: 'Laptop_Price_Predictor',
     dates: '28 Jun – 05 Jul 2026', images: [0, 1],
+    memo: <>Price estimate<br/><mark>₹74,980</mark></>,
     description: <>
       <p>My <mark>Streamlit app</mark> estimates prices from <mark>13+ hardware specs</mark>. It loads a saved model and uses NumPy to convert log prices back to rupees.</p>
       <p>I processed <mark>1,303 records</mark>, encoded IPS and touchscreen support, and grouped 118 CPU models into three brands.</p>
@@ -31,6 +35,7 @@ const projects = [
   {
     name: 'Sales Insights Engine', repo: 'Sales-insights-engine',
     dates: 'Feb – Mar 2026', images: [2],
+    memo: <>Australian apparel<br/><mark>Q4, 2020</mark></>,
     description: <>
       <p>I analysed the shopping patterns of <mark>7,560 customers</mark> across Australia, comparing sales by state, customer group, date and time of day.</p>
       <p>I grouped related features and used <mark>descriptive statistics</mark> to compare sales. I built <mark>12 visualizations</mark>, including histograms, box plots and line charts, to find peaks in activity.</p>
@@ -38,6 +43,17 @@ const projects = [
     </>,
     tools: 'Python, data preprocessing, descriptive statistics, data visualization',
   },
+];
+
+const firstProject = 4;
+const awardsPage = firstProject + projects.length * 2;
+export const contents = [
+  ['Profile', 1],
+  ['Education', 2],
+  ['Skills', 3],
+  ...projects.map(({ name }, i) => [name, firstProject + i * 2]),
+  ['Hackathons', awardsPage],
+  ['Certification & practice', awardsPage + 1],
 ];
 
 function Repository({ project }) {
@@ -63,9 +79,7 @@ function Gallery({ project, zoom }) {
         </button>
       ))}
       <Repository project={project}/>
-      <div className="memo"><span>{project.images.length === 1
-        ? <>Australian apparel<br/><mark>Q4, 2020</mark></>
-        : <>Price estimate<br/><mark>₹74,980</mark></>}</span></div>
+      <div className="memo"><span>{project.memo}</span></div>
     </div>
   </>;
 }
@@ -75,8 +89,8 @@ function Entry({ title, children }) {
 }
 
 export function PageContent({ index, go, zoom }) {
-  if (index >= 4 && index <= 7) {
-    const project = projects[index < 6 ? 0 : 1];
+  if (index >= firstProject && index < awardsPage) {
+    const project = projects[Math.floor((index - firstProject) / 2)];
     if (index % 2 === 0) return <Gallery project={project} zoom={zoom}/>;
     return <>
       <div className="folio">{project.dates}</div>
@@ -91,7 +105,7 @@ export function PageContent({ index, go, zoom }) {
       <h2>Contents</h2>
       <ol className="contents">
         {contents.map(([title, page]) => <li key={page}>
-          <button onClick={() => go(page)}><span>{page === 4 || page === 6 ? <mark>{title}</mark> : title}</span><i/>{String(page+1).padStart(2, '0')}</button>
+          <button onClick={() => go(page)}><span>{page >= firstProject && page < awardsPage ? <mark>{title}</mark> : title}</span><i/>{String(page+1).padStart(2, '0')}</button>
         </li>)}
       </ol>
       <i className="tape" aria-hidden="true"/>
@@ -121,20 +135,20 @@ export function PageContent({ index, go, zoom }) {
     case 3: return <>
       <div className="folio">Technical background</div>
       <h2>Skills</h2>
-      <Entry title="Programming"><mark>Python and SQL</mark></Entry>
-      <Entry title="Data wrangling"><mark>NumPy and Pandas</mark></Entry>
-      <Entry title="Visualization"><mark>Matplotlib and Seaborn</mark></Entry>
-      <Entry title="Machine learning"><mark>Scikit-learn</mark></Entry>
-      <Entry title="Analysis"><mark>Data cleaning</mark>, <mark>exploratory data analysis</mark>, descriptive statistics and insight generation</Entry>
+      <Entry title="Programming &amp; data"><mark>Python and SQL</mark>, NumPy and Pandas</Entry>
+      <Entry title="Visualization &amp; machine learning"><mark>Matplotlib, Seaborn and Scikit-learn</mark></Entry>
+      <Entry title="Generative AI"><mark>Prompt engineering</mark>, LLM API integration and structured information extraction</Entry>
+      <Entry title="Backend development"><mark>FastAPI and Pydantic</mark>, JSON Schema and data validation</Entry>
+      <Entry title="Analysis">Data cleaning, <mark>exploratory data analysis</mark>, descriptive statistics and insight generation</Entry>
     </>;
-    case 8: return <>
+    case awardsPage: return <>
       <div className="folio">Awards</div>
       <h2>Hackathons</h2>
       <Entry title="Hack-A-Sol 5.0">My four-person team took <mark>first place</mark> in the cybersecurity track at IIIT Naya Raipur. We automated <mark>DPDP compliance audits</mark> for software repositories.</Entry>
       <Entry title="E-Summit ’26">I <mark>led a 36-hour development sprint</mark> at IIIT Naya Raipur. We placed first among <mark>100+ teams</mark>.</Entry>
       <Entry title="Adobe University Hackathon 2026">We <mark>cleared the first round</mark> of coding and multiple-choice questions. Our team was among 26,760 shortlisted from over 300,000 applicants.</Entry>
     </>;
-    case 9: return <>
+    case awardsPage + 1: return <>
       <div className="folio">Certification &amp; practice</div>
       <h2>Beyond the classroom</h2>
       <Entry title="Applied Data Science with Python">I earned my <mark>Simplilearn certification</mark> in <mark>September 2025</mark> by completing a practical, project-based assessment.</Entry>

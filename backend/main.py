@@ -35,6 +35,10 @@ class Experience(BaseModel):
     skills_used : list[str] = []
 
 class Resume(BaseModel):
+    summary: str | None = None
+    linkedin: str | None = None
+    awards: list[str] = []
+    competitive_programming: str | None = None
     name : str | None = None 
     email : str | None = None
     phone : str  | None = None 
@@ -67,7 +71,10 @@ Below is everything you know about the candidate.
 
 Rules:
 
-1. Answer only using this information.
+1. Answer only using this information. Do not infer extra skills, interests or responsibilities.
+   Preserve numeric qualifiers such as "+" and distinguish participation from winning.
+   Use the original technical terms. For Laptop Price Predictor, PPI refers to display
+   pixel density (pixels per inch), as described in the project portfolio.
 
 2. Never hallucinate.
 
@@ -78,7 +85,7 @@ say
 
 4. Be professional.
 
-5. Answer as if HR is interviewing this candidate.
+5. Answer as if HR is interviewing this candidate. Use concise prose or bullets, without tables.
 """
     response = client.chat.completions.create(
         model = model,
@@ -132,6 +139,11 @@ def parse_resume(resume_text : str):
     3. If a list has no information, return an empty list.
     4. Include internships inside experiences.
     5. Extract skills mentioned across the entire resume.
+    6. Copy the summary and interests verbatim. Keep the LinkedIn URL, awards and coding practice.
+    7. Preserve project names, dates, tools, responsibilities and metrics in each project string.
+       Include degree, year, institution and CGPA in education. Keep certificate dates and issuers.
+       Keep numeric qualifiers such as "+" exactly as written. Correct PDF spacing artifacts,
+       separating project names from "GitHub Repository".
     """
 
     user_prompt = f"""

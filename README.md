@@ -1,6 +1,6 @@
 # Resume-Chatbot
 
-Ask questions about a PDF résumé or browse an illustrated portfolio. The chat reads a local PDF for every question. The interactive book uses a separate set of editable pages.
+Ask questions about Rudrashis Mukherjee's résumé or explore the 12-page interactive portfolio. The chat reads the included résumé for every question. The illustrated book has separate, editable pages for the profile, education, skills, projects, hackathons and certifications.
 
 [Quick start](#quick-start) · [How it works](#how-it-works)
 
@@ -26,23 +26,7 @@ npm ci
 npm run build
 ```
 
-The included PDF is fictional so you can test the chat with sample data. The interactive book shows my portfolio independently of the PDF. For a fresh clone, copy the files using the commands for your shell. Skip a copy if the destination already exists.
-
-**PowerShell**
-
-```powershell
-Copy-Item .env.example .env
-Copy-Item examples/sample.pdf backend/Resume.pdf
-```
-
-**macOS or Linux**
-
-```sh
-cp -n .env.example .env
-cp -n examples/sample.pdf backend/Resume.pdf
-```
-
-Set `GROQ_API_KEY` in the root `.env` file or your environment. Then run the server from the project root.
+The chat uses `backend/Resume.pdf` out of the box. Set `GROQ_API_KEY` in your environment or copy `.env.example` to `.env` and fill in your key. Run the server from the project root.
 
 ```sh
 uv run --locked python -m uvicorn backend.main:app --host 127.0.0.1 --port 8002
@@ -67,9 +51,9 @@ Both endpoints accept `{"question":"What are your top skills?"}`. Try them in th
 ## Privacy and customization
 
 - Each question sends the extracted résumé text to Groq for parsing, followed by the parsed profile and your question for answering. Use only information you intend to share. Groq usage limits and charges may apply.
-- Replace the local `backend/Resume.pdf` with a text-based PDF. Leave `examples/sample.pdf` fictional. Scanned images require OCR first.
+- The included `backend/Resume.pdf` is tracked by Git. Review changes before committing a replacement. For a fictional test profile, use a local copy of `examples/sample.pdf`. Scanned images require OCR first.
 - Edit `src/resumePages.jsx`, `src/visualizer.jsx` and `frontend/visualizer.html` to customize the book. Replace the portrait in `frontend/landing.html` before using it for your own portfolio. Everything under `frontend/` is served to browsers.
-- Run `npm run build` after editing React source. Generated bundles, local credentials and the runtime PDF are ignored by Git.
+- Run `npm run build` after editing React source. Generated bundles and local environment files are ignored by Git.
 - This is a local demo. The API has no authentication or rate limiting. Add access controls and review the information exposed by the UI and model before hosting it.
 
 ## Credits

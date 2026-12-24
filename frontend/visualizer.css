@@ -190,7 +190,7 @@ main {
 }
 .leaf.left { border-radius: 9px 0 0 9px; background: linear-gradient(90deg,#fffcf4,#fdfaf1 91%,#ede8dc 98%,#d4cabb); }
 .leaf.right { border-radius: 0 9px 9px 0; background: linear-gradient(90deg,#e1dbce,#f7f3e9 4%,#fffdf6 12%,#fffdf6); }
-.page-0,.page-9 { cursor: auto; }
+.page-0,.page-11 { cursor: auto; }
 .corner {
   position: absolute;
   z-index: 6;
@@ -276,14 +276,15 @@ h2 { font: 400 3.15em/.98 var(--serif); letter-spacing: -.035em; margin: .24em 0
 h3 { font: 700 1.53em/1.1 var(--serif); margin: 0 0 .2em; }
 p { margin: 0 0 1em; }
 .page-1 h2 { font-size: 3.55em; line-height: .88; margin-bottom: .4em; }
-.page-5 h2,.page-7 h2,.page-9 h2 { font-size: 2.67em; }
+.page-5 h2,.page-7 h2,.page-9 h2,.page-11 h2 { font-size: 2.67em; }
 .entry { margin-top: 1.12em; }
+.page-3 .entry { margin-top: .58em; }
 .entry p { margin-bottom: 0; }
 address { display: grid; gap: .72em; font-style: normal; margin-top: 1.7em; padding-top: 1.35em; border-top: 1px solid #38271630; font-size: .88em; }
 address svg { width: 1.1em; height: 1.1em; }
 .contact { display: inline-flex; margin-top: 2.2em; border-bottom: 1px solid; }
 .contents { list-style: none; padding: 0; margin: 2.4em 0 0; }
-.contents button { display: flex; width: 100%; align-items: baseline; gap: .8em; padding: .72em 0; color: var(--rust); font: .83em var(--mono); }
+.contents button { display: flex; width: 100%; align-items: baseline; gap: .8em; padding: .56em 0; color: var(--rust); font: .83em var(--mono); }
 .contents span { font: 400 1.65em/1.2 var(--serif); color: var(--ink); }
 .contents button:hover span { color: var(--rust); text-decoration: underline; text-underline-offset: 3px; }
 .contents i { flex: 1; border-bottom: 1px dotted #aa927b; }
@@ -297,7 +298,7 @@ address svg { width: 1.1em; height: 1.1em; }
   background: repeating-linear-gradient(0deg,#c5533c66 0 4px,transparent 4px 8px),
     repeating-linear-gradient(90deg,#c5533c77 0 4px,transparent 4px 8px);
 }
-.page-9 .tape { right: 78%; transform: rotate(-13deg); }
+.page-11 .tape { right: 78%; transform: rotate(-13deg); }
 .study-card {
   margin: 3em auto;
   width: 94%;
@@ -362,6 +363,9 @@ figure figcaption { padding-bottom: 1.1em; }
 .photo img { width: 100%; display: block; }
 .photo-0 { top: 1%; left: 3%; width: 49%; rotate: -3deg; }
 .photo-1 { top: 63%; width: 57%; right: 2%; rotate: 3deg; }
+.photo-4 { width: 60%; top: 3%; rotate: -3deg; left: 0; }
+.photo-3 { width: 60%; top: 49%; rotate: 3deg; right: 0; }
+.collage:has(.photo-4) .memo { left: -1%; font-size: 1.02em; }
 .photo-2 { width: 97%; top: 5%; rotate: -3deg; left: 1%; }
 .expand { position: absolute; left: .6em; bottom: .45em; z-index: 1; width: 1em; height: 1em; opacity: 0; }
 .photo:hover .expand,.photo:focus-visible .expand { opacity: 1; }

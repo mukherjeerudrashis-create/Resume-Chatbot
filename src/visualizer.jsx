@@ -9,7 +9,7 @@ import { Corners } from './Corners';
 
 const compact = matchMedia('(max-width: 800px)');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-const lastPage = 9;
+const lastPage = contents.at(-1)[1];
 
 function Folder({ open, opening }) {
   return (
