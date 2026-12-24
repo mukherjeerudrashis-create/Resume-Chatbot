@@ -1,0 +1,72 @@
+/* A neutral veil scales the light from the entire page equally. Even at
+   minimum, keep 45% of the light so the controls remain usable. */
+html:not([data-theme="dark"]) body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 2147483646;
+  pointer-events: none;
+  background: black;
+  opacity: calc((100 - var(--light-level, 100)) * .0055);
+}
+
+/* ══ Wake slider ══════════════════════════════════════════
+   src/WakeSlider.jsx. Thin bars, the reading beside them. The bars
+   are data marks, so they take the ink strengths: ink when lit,
+   faint after the value. Heights are written by the component */
+.wks {
+  --fill-on: var(--ink);
+  --fill-slab: var(--ground, var(--bg));
+  position: fixed;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(8px, env(safe-area-inset-bottom));
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-inline: 12px;
+  color: var(--fill-on);
+  border-radius: 28px;
+  background: color-mix(in srgb, var(--fill-slab) 86%, transparent);
+  user-select: none;
+}
+.wks-track {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 44vw;
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  border-radius: 6px;
+}
+.wks-track:focus-visible { outline: 2px solid var(--fill-on); outline-offset: 3px; }
+.wks-bar {
+  flex: none;
+  width: 3px;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--fill-on) 32%, var(--fill-slab));
+  transform-origin: 50% 50%;
+  transition: background-color 160ms ease;
+}
+.wks-bar[data-on] { background: var(--fill-on); }
+.wks-value {
+  min-width: 5ch;
+  text-align: right;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+  color: color-mix(in srgb, var(--fill-on) 72%, var(--fill-slab));
+}
+@media (max-width: 540px) {
+  .wks { gap: 9px; padding-inline: 10px; right: max(10px, env(safe-area-inset-right)); }
+  .wks-track { max-width: 32vw; }
+  .wks-bar { width: 2px; }
+  .wks-value { font-size: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wks-bar { transition: none; }
+}

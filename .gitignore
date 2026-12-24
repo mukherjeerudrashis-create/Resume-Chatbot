@@ -1,0 +1,33 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+node_modules/
+.playwright-mcp/
+.agents/skills/
+frontend/chat.bundle.js
+frontend/chat.bundle.css
+frontend/brightness.bundle.js
+frontend/landing.bundle.js
+frontend/visualizer.bundle.js
+
+# Keep secrets, personal resumes and private assets out of Git
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pdf
+!examples/sample.pdf
+*.docx
+*.tex
+resume/
+*.log
+.DS_Store

@@ -1,0 +1,143 @@
+import React from 'react';
+import { ArrowUpRight, Expand, Mail } from 'lucide-react';
+
+export const contents = [
+  ['Profile', 1],
+  ['Education', 2],
+  ['Skills', 3],
+  ['Laptop Price Predictor', 4],
+  ['Sales Insights Engine', 6],
+  ['Hackathons', 8],
+  ['Certification & practice', 9],
+];
+
+export const photos = [
+  { src: 'projects/snapshot-2.png', caption: 'Laptop Price Predictor · Streamlit app' },
+  { src: 'projects/snapshot-3.png', caption: 'Lenovo IdeaPad Slim 3 · Retail listing' },
+  { src: 'projects/snapshot-1.png', caption: 'Australian apparel sales · Q4 2020' },
+];
+
+const projects = [
+  {
+    name: 'Laptop Price Predictor', repo: 'Laptop_Price_Predictor',
+    dates: '28 Jun – 05 Jul 2026', images: [0, 1],
+    description: <>
+      <p>My <mark>Streamlit app</mark> estimates prices from <mark>13+ hardware specs</mark>. It loads a saved model and uses NumPy to convert log prices back to rupees.</p>
+      <p>I processed <mark>1,303 records</mark>, encoded IPS and touchscreen support, and grouped 118 CPU models into three brands.</p>
+      <p>I explored price drivers with 5+ charts. <mark>RAM</mark> had the strongest correlation with price <mark>(0.74)</mark>, compared with 0.47 for pixel density.</p>
+    </>,
+    tools: 'Python, Streamlit, Pandas, NumPy, Matplotlib, Seaborn',
+  },
+  {
+    name: 'Sales Insights Engine', repo: 'Sales-insights-engine',
+    dates: 'Feb – Mar 2026', images: [2],
+    description: <>
+      <p>I analysed the shopping patterns of <mark>7,560 customers</mark> across Australia, comparing sales by state, customer group, date and time of day.</p>
+      <p>I grouped related features and used <mark>descriptive statistics</mark> to compare sales. I built <mark>12 visualizations</mark>, including histograms, box plots and line charts, to find peaks in activity.</p>
+      <p>The men’s segment generated the <mark>most revenue</mark> and the seniors’ segment the least, helping identify where to focus marketing.</p>
+    </>,
+    tools: 'Python, data preprocessing, descriptive statistics, data visualization',
+  },
+];
+
+function Repository({ project }) {
+  return (
+    <a className="repo" href={'https://github.com/mukherjeerudrashis-create/' + project.repo}
+      target="_blank" rel="noopener noreferrer" aria-label={'Open ' + project.name + ' on GitHub'}>
+      <svg viewBox="0 0 24 24" width="38" height="38" aria-hidden="true" fill="currentColor">
+        <path d="M12 .6a11.7 11.7 0 0 0-3.7 22.8c.6.1.8-.25.8-.57v-2.2c-3.3.72-4-1.4-4-1.4-.53-1.37-1.3-1.73-1.3-1.73-1.07-.74.08-.72.08-.72 1.18.08 1.8 1.21 1.8 1.21 1.06 1.8 2.75 1.28 3.44.98.1-.77.42-1.29.76-1.58-2.64-.3-5.4-1.32-5.4-5.88 0-1.3.46-2.36 1.22-3.19-.12-.3-.53-1.51.12-3.15 0 0 1-.32 3.23 1.22a11.2 11.2 0 0 1 5.9 0c2.24-1.54 3.23-1.22 3.23-1.22.65 1.64.24 2.85.12 3.15.76.83 1.22 1.9 1.22 3.19 0 4.57-2.78 5.57-5.42 5.87.43.37.8 1.1.8 2.21v3.24c0 .32.22.68.82.57A11.7 11.7 0 0 0 12 .6Z"/>
+      </svg>
+      <span>View on<br/>GitHub <ArrowUpRight size={14}/></span>
+    </a>
+  );
+}
+
+function Gallery({ project, zoom }) {
+  return <>
+    <div className="folio">{project.name}</div>
+    <div className={'collage ' + (project.images.length === 1 ? 'sales' : 'laptop')}>
+      {project.images.map(i => (
+        <button key={i} className={'photo photo-' + i} onClick={() => zoom({ images: project.images, index: i })} aria-label={'Enlarge ' + photos[i].caption}>
+          <img src={photos[i].src} alt={photos[i].caption} draggable="false"/>
+          <Expand className="expand" size={17}/>
+        </button>
+      ))}
+      <Repository project={project}/>
+      <div className="memo"><span>{project.images.length === 1
+        ? <>Australian apparel<br/><mark>Q4, 2020</mark></>
+        : <>Price estimate<br/><mark>₹74,980</mark></>}</span></div>
+    </div>
+  </>;
+}
+
+function Entry({ title, children }) {
+  return <section className="entry"><h3>{title}</h3><p>{children}</p></section>;
+}
+
+export function PageContent({ index, go, zoom }) {
+  if (index >= 4 && index <= 7) {
+    const project = projects[index < 6 ? 0 : 1];
+    if (index % 2 === 0) return <Gallery project={project} zoom={zoom}/>;
+    return <>
+      <div className="folio">{project.dates}</div>
+      <h2>{project.name}</h2>
+      {project.description}
+      <Entry title="Toolkit"><mark>{project.tools}</mark></Entry>
+    </>;
+  }
+  switch (index) {
+    case 0: return <>
+      <div className="folio">Alex Morgan</div>
+      <h2>Contents</h2>
+      <ol className="contents">
+        {contents.map(([title, page]) => <li key={page}>
+          <button onClick={() => go(page)}><span>{page === 4 || page === 6 ? <mark>{title}</mark> : title}</span><i/>{String(page+1).padStart(2, '0')}</button>
+        </li>)}
+      </ol>
+      <i className="tape" aria-hidden="true"/>
+    </>;
+    case 1: return <>
+      <div className="folio">Profile</div>
+      <h2>Alex<br/><em>Morgan</em></h2>
+      <p>I’m a <mark>Data Science &amp; AI student</mark> at <mark>Northfield College</mark>. I work with <mark>Python</mark> to clean data, build <mark>machine learning models</mark> and visualize complex datasets.</p>
+      <p>I’m interested in <mark>algorithm optimization</mark> and collaborating on <mark>machine learning projects</mark>.</p>
+      <address>
+        <a href="mailto:alex@example.com"><Mail/>alex@example.com</a>
+      </address>
+    </>;
+    case 2: return <>
+      <div className="folio">Background</div>
+      <h2>Education</h2>
+      <div className="study-card">
+        <h3><mark>Northfield College</mark></h3>
+        <p><mark>B.Tech in Data Science &amp; AI</mark></p>
+        <p><mark>Second year</mark> · Demo campus</p>
+        <p className="grade"><mark>8.70</mark> <small>/ 10</small></p>
+        <span className="folio">Cumulative GPA</span>
+      </div>
+    </>;
+    case 3: return <>
+      <div className="folio">Technical background</div>
+      <h2>Skills</h2>
+      <Entry title="Programming"><mark>Python and SQL</mark></Entry>
+      <Entry title="Data wrangling"><mark>NumPy and Pandas</mark></Entry>
+      <Entry title="Visualization"><mark>Matplotlib and Seaborn</mark></Entry>
+      <Entry title="Machine learning"><mark>Scikit-learn</mark></Entry>
+      <Entry title="Analysis"><mark>Data cleaning</mark>, <mark>exploratory data analysis</mark>, descriptive statistics and insight generation</Entry>
+    </>;
+    case 8: return <>
+      <div className="folio">Awards</div>
+      <h2>Hackathons</h2>
+      <Entry title="Open Data Challenge">My team built a <mark>sales dashboard</mark> to compare seasonal patterns across regions.</Entry>
+      <Entry title="Campus Build Day">I worked on <mark>feature engineering</mark> for a laptop price estimator.</Entry>
+    </>;
+    case 9: return <>
+      <div className="folio">Certification &amp; practice</div>
+      <h2>Beyond the classroom</h2>
+      <Entry title="Applied Data Science with Python">I earned my <mark>course certificate</mark> in <mark>September 2025</mark> by completing a practical, project-based assessment.</Entry>
+      <Entry title="Competitive programming">I’ve solved <mark>100 problems</mark> in <mark>data structures and algorithms</mark> across Codeforces, LeetCode, AtCoder and other platforms.</Entry>
+      <a className="contact" href="mailto:alex@example.com">Get in touch <ArrowUpRight size={18}/></a>
+      <i className="tape" aria-hidden="true"/>
+    </>;
+  }
+}
