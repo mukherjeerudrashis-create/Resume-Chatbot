@@ -1,6 +1,6 @@
 # Resume-Chatbot
 
-Ask questions about Rudrashis Mukherjee's résumé or explore the 12-page interactive portfolio. The chat reads the included résumé for every question. The illustrated book has separate, editable pages for the profile, education, skills, projects, hackathons and certifications.
+Ask questions about Rudrashis Mukherjee's résumé or explore the 12-page interactive portfolio. The chat uses a saved JSON profile generated from the included PDF. The illustrated book has separate, editable pages for the profile, education, skills, projects, hackathons and certifications.
 
 [Live site](https://resume-chatbot-iota.vercel.app/) · [Quick start](#quick-start) · [How it works](#how-it-works)
 
@@ -26,7 +26,7 @@ npm ci
 npm run build
 ```
 
-The chat uses `backend/Resume.pdf` out of the box. Set `GROQ_API_KEY` in your environment or copy `.env.example` to `.env` and fill in your key. Run the server from the project root.
+The chat uses `backend/resume.json` out of the box. Set `GROQ_API_KEY` in your environment or copy `.env.example` to `.env` and fill in your key. Run the server from the project root.
 
 ```sh
 uv run --locked python -m uvicorn backend.main:app --host 127.0.0.1 --port 8002
@@ -36,10 +36,9 @@ Open [the landing page](http://127.0.0.1:8002/). Choose **Chat with my CV** and 
 
 ## How it works
 
-1. FastAPI validates the question. The backend reads `backend/Resume.pdf` with pypdf.
-2. Groq runs `openai/gpt-oss-120b` to extract structured information. Pydantic validates the returned JSON.
-3. A second model call uses the parsed profile to answer the question. The prompt asks the model to acknowledge missing details. Check important answers against the source document.
-4. The React chat renders streamed words. The book supports keyboard navigation, animated annotations and expandable project images.
+1. After you replace `backend/Resume.pdf`, run `uv run python -m backend.main` from the repository root. This sends the extracted text to Groq once, validates the result with Pydantic and overwrites `backend/resume.json`. Review the generated details against the PDF and commit both files together.
+2. For each question, FastAPI loads the saved JSON into the same Pydantic model. A single call to `openai/gpt-oss-120b` generates the answer.
+3. The React chat renders streamed words. The book supports keyboard navigation, animated annotations and expandable project images.
 
 Both endpoints accept `{"question":"What are your top skills?"}`. Try them in the [local API docs](http://127.0.0.1:8002/docs).
 
@@ -50,8 +49,8 @@ Both endpoints accept `{"question":"What are your top skills?"}`. Try them in th
 
 ## Privacy and customization
 
-- Each question sends the extracted résumé text to Groq for parsing, followed by the parsed profile and your question for answering. Use only information you intend to share. Groq usage limits and charges may apply.
-- The included `backend/Resume.pdf` is tracked by Git. Review changes before committing a replacement. For a fictional test profile, use a local copy of `examples/sample.pdf`. Scanned images require OCR first.
+- Each question sends the saved profile and your question to Groq. Use only information you intend to share. Groq usage limits and charges may apply.
+- Both the PDF and JSON are tracked by Git. Review changes before committing a replacement. For a fictional test profile, use a local copy of `examples/sample.pdf`. Scanned images require OCR first.
 - Edit `src/resumePages.jsx`, `src/visualizer.jsx` and `frontend/visualizer.html` to customize the book. Replace the portrait in `frontend/landing.html` before using it for your own portfolio. Everything under `frontend/` is served to browsers.
 - Run `npm run build` after editing React source. Generated bundles and local environment files are ignored by Git.
 - The API has no authentication or rate limiting. Review the information exposed by the UI and model before hosting your own copy.

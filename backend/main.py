@@ -202,11 +202,20 @@ def visualizer_page():
     return FileResponse(backend_dir.parent / "frontend" / "visualizer.html")
 
 
-def answer_question(question: str, *, stream: bool = False):
+resume_path = backend_dir / "resume.json"
+
+# Run python -m backend.main once after replacing Resume.pdf.
+if __name__ == "__main__":
     resume_text = read_pdf(backend_dir / "Resume.pdf")
     if not resume_text.strip():
         raise ValueError("No resume text")
     resume = parse_resume(resume_text)
+    resume_path.write_text(resume.model_dump_json(indent=2) + "\n", encoding="utf-8")
+    print("Updated backend/resume.json")
+
+
+def answer_question(question: str, *, stream: bool = False):
+    resume = Resume.model_validate_json(resume_path.read_text(encoding="utf-8"))
     return ask_candidate(question, resume, stream=stream)
 
 @app.post("/chat")
