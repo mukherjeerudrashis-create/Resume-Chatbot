@@ -280,6 +280,13 @@ p { margin: 0 0 1em; }
 .entry { margin-top: 1.12em; }
 .page-3 .entry { margin-top: .58em; }
 .entry p { margin-bottom: 0; }
+.page-10 h2 { margin-bottom: .38em; }
+.page-10 .entry { font-size: .92em; line-height: 1.38; }
+.award-win { display: grid; grid-template-columns: 56% 40%; gap: 4%; align-items: center; margin-bottom: 1.25em; }
+.award-win .entry { margin: 0; }
+.award-win .photo { position: relative; width: 100%; font-size: .76em; rotate: 3deg; }
+.award-win .photo-6 { rotate: -3deg; }
+.award-win img { height: auto; }
 address { display: grid; gap: .72em; font-style: normal; margin-top: 1.7em; padding-top: 1.35em; border-top: 1px solid #38271630; font-size: .88em; }
 address svg { width: 1.1em; height: 1.1em; }
 .contact { display: inline-flex; margin-top: 2.2em; border-bottom: 1px solid; }
@@ -499,6 +506,11 @@ nav [aria-pressed=false] { opacity: .52; }
   .collage { font-size: 3.7cqw; }
   .wks { position: absolute; }
   #root { position: relative; }
+}
+@media (max-width: 390px) {
+  .leaf.page-10 { padding: 9% 8%; }
+  .page-10 h2 { font-size: 2.4em; }
+  .award-win { margin-bottom: 1em; }
 }
 @media (max-width: 375px) {
   :root { --height: 570px; }

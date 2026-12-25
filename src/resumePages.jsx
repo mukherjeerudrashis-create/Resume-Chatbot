@@ -7,7 +7,10 @@ export const photos = [
   { src: '/frontend/projects/snapshot-1.png', caption: 'Australian apparel sales · Q4 2020' },
   { src: '/frontend/projects/chat.png?v=light', caption: 'Resume-Chatbot · Personal résumé Q&A' },
   { src: '/frontend/projects/landing.png', caption: 'Resume-Chatbot · Landing page' },
+  { src: '/frontend/projects/hack-a-sol.jpg', caption: 'Hack-A-Sol 5.0 · Cybersecurity track winners', width: 1280, height: 720 },
+  { src: '/frontend/projects/e-summit.jpg', caption: 'E-Summit ’26 · E-Cell hackathon winners', width: 1280, height: 853 },
 ];
+const awardImages = [5, 6];
 
 const projects = [
   {
@@ -68,15 +71,22 @@ function Repository({ project }) {
   );
 }
 
+function Photo({ images, index, zoom }) {
+  const photo = photos[index];
+  return (
+    <button className={'photo photo-' + index} onClick={() => zoom({ images, index })} aria-label={'Enlarge ' + photo.caption}>
+      <img src={photo.src} alt={photo.caption} width={photo.width} height={photo.height} draggable="false"/>
+      <Expand className="expand" size={17}/>
+    </button>
+  );
+}
+
 function Gallery({ project, zoom }) {
   return <>
     <div className="folio">{project.name}</div>
     <div className={'collage ' + (project.images.length === 1 ? 'sales' : 'laptop')}>
       {project.images.map(i => (
-        <button key={i} className={'photo photo-' + i} onClick={() => zoom({ images: project.images, index: i })} aria-label={'Enlarge ' + photos[i].caption}>
-          <img src={photos[i].src} alt={photos[i].caption} draggable="false"/>
-          <Expand className="expand" size={17}/>
-        </button>
+        <Photo key={i} images={project.images} index={i} zoom={zoom}/>
       ))}
       <Repository project={project}/>
       <div className="memo"><span>{project.memo}</span></div>
@@ -144,8 +154,14 @@ export function PageContent({ index, go, zoom }) {
     case awardsPage: return <>
       <div className="folio">Awards</div>
       <h2>Hackathons</h2>
-      <Entry title="Hack-A-Sol 5.0">My four-person team took <mark>first place</mark> in the cybersecurity track at IIIT Naya Raipur. We automated <mark>DPDP compliance audits</mark> for software repositories.</Entry>
-      <Entry title="E-Summit ’26">I <mark>led a 36-hour development sprint</mark> at IIIT Naya Raipur. We placed first among <mark>100+ teams</mark>.</Entry>
+      <div className="award-win">
+        <Entry title="Hack-A-Sol 5.0">My four-person team took <mark>first place</mark> in the cybersecurity track at IIIT Naya Raipur. We automated <mark>DPDP compliance audits</mark> for software repositories.</Entry>
+        <Photo images={awardImages} index={5} zoom={zoom}/>
+      </div>
+      <div className="award-win">
+        <Entry title="E-Summit ’26">I <mark>led a 36-hour development sprint</mark> at IIIT Naya Raipur. We placed first among <mark>100+ teams</mark>.</Entry>
+        <Photo images={awardImages} index={6} zoom={zoom}/>
+      </div>
       <Entry title="Adobe University Hackathon 2026">We <mark>cleared the first round</mark> of coding and multiple-choice questions. Our team was among 26,760 shortlisted from over 300,000 applicants.</Entry>
     </>;
     case awardsPage + 1: return <>
