@@ -2,6 +2,12 @@
 <html lang="en" data-theme="light">
 <head>
   <meta charset="utf-8">
+  <style>
+    /* Opt in before the external stylesheet loads during navigation. */
+    @media (prefers-reduced-motion: no-preference) {
+      @view-transition { navigation: auto; }
+    }
+  </style>
   <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
   <title>Chat with my CV</title>
   <script>
@@ -17,12 +23,12 @@
     }
   </script>
   <style>html[data-theme="dark"] { color-scheme: dark; background: #0b0b0b; }</style>
-  <script src="brightness.bundle.js"></script>
-  <link rel="stylesheet" href="wake-slider.css">
+  <script src="/frontend/brightness.bundle.js"></script>
+  <link rel="stylesheet" href="/frontend/wake-slider.css">
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="chat.bundle.css">
-  <link rel="stylesheet" href="chat.css?v=20261224-3">
-  <script src="chat.bundle.js" defer></script>
+  <link rel="stylesheet" href="/frontend/chat.bundle.css">
+  <link rel="stylesheet" href="/frontend/chat.css?v=20261224-3">
+  <script src="/frontend/chat.bundle.js" defer></script>
 </head>
 <body>
   <div id="root"></div>

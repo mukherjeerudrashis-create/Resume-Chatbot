@@ -2,7 +2,7 @@
 
 Ask questions about Rudrashis Mukherjee's résumé or explore the 12-page interactive portfolio. The chat reads the included résumé for every question. The illustrated book has separate, editable pages for the profile, education, skills, projects, hackathons and certifications.
 
-[Quick start](#quick-start) · [How it works](#how-it-works)
+[Live site](https://resume-chatbot-iota.vercel.app/) · [Quick start](#quick-start) · [How it works](#how-it-works)
 
 [![Landing page with links to the chatbot and interactive résumé](docs/landing.png)](docs/landing.png?raw=true)
 
@@ -32,7 +32,7 @@ The chat uses `backend/Resume.pdf` out of the box. Set `GROQ_API_KEY` in your en
 uv run --locked python -m uvicorn backend.main:app --host 127.0.0.1 --port 8002
 ```
 
-Open [the landing page](http://127.0.0.1:8002/frontend/landing.html). Choose **Chat with my CV** and ask “What did you build with Streamlit?” To browse the book, choose **Initiate visualizer**, open the folder and select a section or drag a page corner.
+Open [the landing page](http://127.0.0.1:8002/). Choose **Chat with my CV** and ask “What did you build with Streamlit?” To browse the book, choose **Initiate visualizer**, open the folder and select a section or drag a page corner.
 
 ## How it works
 
@@ -54,7 +54,11 @@ Both endpoints accept `{"question":"What are your top skills?"}`. Try them in th
 - The included `backend/Resume.pdf` is tracked by Git. Review changes before committing a replacement. For a fictional test profile, use a local copy of `examples/sample.pdf`. Scanned images require OCR first.
 - Edit `src/resumePages.jsx`, `src/visualizer.jsx` and `frontend/visualizer.html` to customize the book. Replace the portrait in `frontend/landing.html` before using it for your own portfolio. Everything under `frontend/` is served to browsers.
 - Run `npm run build` after editing React source. Generated bundles and local environment files are ignored by Git.
-- This is a local demo. The API has no authentication or rate limiting. Add access controls and review the information exposed by the UI and model before hosting it.
+- The API has no authentication or rate limiting. Review the information exposed by the UI and model before hosting your own copy.
+
+## Deploying on Vercel
+
+Use the repository root and the FastAPI preset. Set `GROQ_API_KEY` in the project's environment settings. The build installs the locked npm dependencies and bundles the frontend. The public pages use `/`, `/chat` and `/visualizer`. The two chat API endpoints accept POST requests as described above.
 
 ## Credits
 

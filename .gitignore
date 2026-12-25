@@ -8,6 +8,7 @@ wheels/
 
 # Virtual environments
 .venv
+.vercel/
 node_modules/
 .playwright-mcp/
 .agents/skills/

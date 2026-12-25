@@ -2,14 +2,20 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <style>
+    /* Opt in before the external stylesheet loads during navigation. */
+    @media (prefers-reduced-motion: no-preference) {
+      @view-transition { navigation: auto; }
+    }
+  </style>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Rudrashis Mukherjee · Résumé book</title>
-  <script src="brightness.bundle.js"></script>
+  <script src="/frontend/brightness.bundle.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Inter:wght@400;500;600&amp;display=swap">
-  <link rel="stylesheet" href="wake-slider.css">
-  <link rel="stylesheet" href="visualizer.css?v=13">
-  <script src="visualizer.bundle.js?v=13" defer></script>
+  <link rel="stylesheet" href="/frontend/wake-slider.css">
+  <link rel="stylesheet" href="/frontend/visualizer.css?v=13">
+  <script src="/frontend/visualizer.bundle.js?v=13" defer></script>
 </head>
 <body>
   <div id="root"></div>

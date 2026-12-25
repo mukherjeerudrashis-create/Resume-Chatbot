@@ -4,7 +4,7 @@ import os
 
 
 from fastapi import FastAPI 
-from fastapi.responses import StreamingResponse
+from fastapi.responses import FileResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from pathlib import Path 
 from pypdf import PdfReader
@@ -187,15 +187,20 @@ def read_pdf(file_path : Path) -> str : # so takes in a Path object
 
 
 
-@app.get("/")
+@app.api_route("/", methods=["GET", "HEAD"], include_in_schema=False)
+def landing_page():
+    return FileResponse(backend_dir.parent / "frontend" / "landing.html")
 
-def home():
-    # # resume_text = read_pdf(Path("Resume.pdf"))
-    # # resume = parse_resume(resume_text)
-    # print(resume.model_dump_json(indent = 2))
-    return {
-        "message": "you are in the home page",
-    }
+
+@app.api_route("/chat", methods=["GET", "HEAD"], include_in_schema=False)
+def chat_page():
+    return FileResponse(backend_dir.parent / "frontend" / "chat.html")
+
+
+@app.api_route("/visualizer", methods=["GET", "HEAD"], include_in_schema=False)
+def visualizer_page():
+    return FileResponse(backend_dir.parent / "frontend" / "visualizer.html")
+
 
 def answer_question(question: str, *, stream: bool = False):
     resume_text = read_pdf(backend_dir / "Resume.pdf")

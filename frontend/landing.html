@@ -2,9 +2,9 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Interactive AI Resume</title>
-<script src="brightness.bundle.js"></script>
-<link rel="stylesheet" href="wake-slider.css">
-<script src="landing.bundle.js" defer></script>
+<script src="/frontend/brightness.bundle.js"></script>
+<link rel="stylesheet" href="/frontend/wake-slider.css">
+<script src="/frontend/landing.bundle.js" defer></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -94,13 +94,13 @@ html,body{height:100%;margin:0;background:var(--bg);color:var(--ink);font:400 15
 <div class="grain"></div>
 </div>
 <div id="dimmer"></div>
-<script type="module" src="magnetic.js"></script>
+<script type="module" src="/frontend/magnetic.js"></script>
 <script>
 document.getElementById('bChat').addEventListener('click', () => {
-  window.location.assign('chat.html');
+  window.location.assign('/chat');
 });
 document.getElementById('bViz').addEventListener('click', () => {
-  window.location.assign('visualizer.html');
+  window.location.assign('/visualizer');
 });
 (()=>{
 // ORBIT CARDS: edit or add entries. img = logo URL (or data URI), k = 't' wide card / 'm' tall card, title + sub = card text, tint = logo glow colour

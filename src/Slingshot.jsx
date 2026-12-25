@@ -238,7 +238,7 @@ export function Slingshot({ onSkip }) {
 
   return (
     <Control ref={link} className="sls" draggable={false}
-      {...(onSkip ? { id: 'skip', type: 'button' } : { href: 'landing.html', 'aria-label': 'Back to home' })}>
+      {...(onSkip ? { id: 'skip', type: 'button' } : { href: '/', 'aria-label': 'Back to home' })}>
       {onSkip && <span>Skip intro</span>}
       <svg className="sls-svg" viewBox="-38 -38 76 76" aria-hidden="true">
         <path ref={band} className="sls-band" d={restingBand}/>

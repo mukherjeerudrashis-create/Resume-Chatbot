@@ -1,0 +1,51 @@
+{
+  "framework": "fastapi",
+  "buildCommand": "npm ci --include=dev && npm run build",
+  "routes": [
+    {
+      "src": "/frontend/landing\\.html",
+      "status": 307,
+      "headers": {
+        "Location": "/"
+      }
+    },
+    {
+      "src": "/",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "dest": "/frontend/landing.html"
+    },
+    {
+      "src": "/frontend/chat\\.html",
+      "status": 307,
+      "headers": {
+        "Location": "/chat"
+      }
+    },
+    {
+      "src": "/chat",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "dest": "/frontend/chat.html"
+    },
+    {
+      "src": "/frontend/visualizer\\.html",
+      "status": 307,
+      "headers": {
+        "Location": "/visualizer"
+      }
+    },
+    {
+      "src": "/visualizer",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "dest": "/frontend/visualizer.html"
+    }
+  ]
+}

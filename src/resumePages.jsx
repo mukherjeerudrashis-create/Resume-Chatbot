@@ -2,11 +2,11 @@ import React from 'react';
 import { ArrowUpRight, Expand, Mail, Phone, Link2 } from 'lucide-react';
 
 export const photos = [
-  { src: 'projects/snapshot-2.png', caption: 'Laptop Price Predictor · Streamlit app' },
-  { src: 'projects/snapshot-3.png', caption: 'Lenovo IdeaPad Slim 3 · Retail listing' },
-  { src: 'projects/snapshot-1.png', caption: 'Australian apparel sales · Q4 2020' },
-  { src: 'projects/chat.png?v=light', caption: 'Resume-Chatbot · Personal résumé Q&A' },
-  { src: 'projects/landing.png', caption: 'Resume-Chatbot · Landing page' },
+  { src: '/frontend/projects/snapshot-2.png', caption: 'Laptop Price Predictor · Streamlit app' },
+  { src: '/frontend/projects/snapshot-3.png', caption: 'Lenovo IdeaPad Slim 3 · Retail listing' },
+  { src: '/frontend/projects/snapshot-1.png', caption: 'Australian apparel sales · Q4 2020' },
+  { src: '/frontend/projects/chat.png?v=light', caption: 'Resume-Chatbot · Personal résumé Q&A' },
+  { src: '/frontend/projects/landing.png', caption: 'Resume-Chatbot · Landing page' },
 ];
 
 const projects = [
